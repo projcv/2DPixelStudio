@@ -1,0 +1,283 @@
+name: Render Pixel Animation Video
+run-name: "pixel ${{ inputs.video_id || 'auto' }} (${{ inputs.render_profile || 'production' }})"
+
+on:
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: "Video ID / job code (e.g. pixel_demo_01)"
+        required: true
+        default: "pixel_demo_01"
+      project_json:
+        description: "Optional inline PixelProject JSON (takes priority over script_path)"
+        required: false
+        default: ""
+      script_path:
+        description: "Path to Markdown script or project.json in repo"
+        required: false
+        default: "projects/example/project.json"
+      render_profile:
+        description: "Render profile (preview | production | master)"
+        required: false
+        default: "production"
+        type: choice
+        options:
+          - preview
+          - production
+          - master
+      runner_mode:
+        description: "Execution runner (hosted CPU or self-hosted GPU)"
+        required: false
+        default: "hosted"
+        type: choice
+        options:
+          - hosted
+          - self-hosted
+      backend:
+        description: "Rendering backend (auto | software | pixi)"
+        required: false
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - software
+          - pixi
+      max_parallel:
+        description: "Maximum parallel chunk workers (1-8)"
+        required: false
+        default: "4"
+      publish_release:
+        description: "Create/update a GitHub Release when QC passes"
+        required: false
+        default: false
+        type: boolean
+
+  push:
+    branches:
+      - main
+      - "project/**"
+    paths:
+      - "projects/**/script.md"
+      - "projects/**/project.json"
+      - "assets/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pixel-render-${{ inputs.video_id || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: "1. Validate Project"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      video_id: ${{ steps.resolve.outputs.video_id }}
+      profile: ${{ steps.resolve.outputs.profile }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - run: npm ci
+      - name: Resolve input and compile/validate
+        id: resolve
+        env:
+          INPUT_VIDEO_ID: ${{ inputs.video_id || 'example_demo' }}
+          INPUT_PROJECT_JSON: ${{ inputs.project_json || '' }}
+          INPUT_SCRIPT_PATH: ${{ inputs.script_path || 'projects/example/project.json' }}
+          INPUT_PROFILE: ${{ inputs.render_profile || 'production' }}
+        run: |
+          mkdir -p work/validated
+          if [ -n "$INPUT_PROJECT_JSON" ]; then
+            printf '%s' "$INPUT_PROJECT_JSON" > work/validated/project.json
+          elif [[ "$INPUT_SCRIPT_PATH" == *.md ]]; then
+            npx tsx src/cli.ts compile --script "$INPUT_SCRIPT_PATH" --out work/validated --video-id "$INPUT_VIDEO_ID" --profile "$INPUT_PROFILE"
+          else
+            cp "$INPUT_SCRIPT_PATH" work/validated/project.json
+          fi
+          npx tsx src/cli.ts validate --project work/validated/project.json --out work/validated/validation_report.json
+          echo "video_id=$INPUT_VIDEO_ID" >> "$GITHUB_OUTPUT"
+          echo "profile=$INPUT_PROFILE" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: validated-project
+          path: work/validated
+          retention-days: 1
+
+  prepare_assets:
+    name: "2. Prepare Assets & Audio"
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      chunks: ${{ steps.prep.outputs.chunks }}
+      total_duration: ${{ steps.prep.outputs.total_duration }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - uses: actions/cache@v4
+        with:
+          path: .cache/pixel-studio
+          key: pixel-assets-${{ runner.os }}-${{ hashFiles('assets/**', 'projects/**') }}
+          restore-keys: |
+            pixel-assets-${{ runner.os }}-
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: validated-project
+          path: work/validated
+      - name: Prepare assets, timeline chunks, and synchronized audio
+        id: prep
+        run: |
+          mkdir -p work/prepared
+          npx tsx src/cli.ts prepare-assets \
+            --project work/validated/project.json \
+            --out work/prepared \
+            --profile "${{ needs.validate.outputs.profile }}"
+          echo "chunks=$(cat work/prepared/chunk_indices.json)" >> "$GITHUB_OUTPUT"
+          DUR=$(node -e "const r = require('./work/prepared/prepare_report.json'); console.log(r.totalDuration);")
+          echo "total_duration=$DUR" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prepared-bundle
+          path: work/prepared
+          retention-days: 1
+
+  render_frames:
+    name: "3. Render Chunk ${{ matrix.chunk }}"
+    needs: [validate, prepare_assets]
+    runs-on: ${{ inputs.runner_mode == 'self-hosted' && 'self-hosted' || 'ubuntu-latest' }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(inputs.max_parallel || '4') }}
+      matrix:
+        chunk: ${{ fromJSON(needs.prepare_assets.outputs.chunks) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - uses: actions/cache@v4
+        with:
+          path: .cache/pixel-studio
+          key: pixel-assets-${{ runner.os }}-${{ hashFiles('assets/**', 'projects/**') }}
+          restore-keys: |
+            pixel-assets-${{ runner.os }}-
+      - name: Ensure FFmpeg is installed
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          fi
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: prepared-bundle
+          path: work/prepared
+      - name: Render chunk frames via fast direct nearest-neighbor pipe
+        run: |
+          mkdir -p work/frames work/chunks
+          CHUNK_PAD=$(printf "%04d" "${{ matrix.chunk }}")
+          PREVIEW_ARG=""
+          if [ "${{ matrix.chunk }}" = "0" ]; then
+            PREVIEW_ARG="--preview-png work/chunks/preview_frame_0.png"
+          fi
+          npx tsx src/cli.ts render \
+            --project work/prepared/project.json \
+            --frames-dir work/frames \
+            --profile "${{ needs.validate.outputs.profile }}" \
+            --chunk "${{ matrix.chunk }}" \
+            --backend "${{ inputs.backend || 'auto' }}" \
+            --pipe \
+            $PREVIEW_ARG \
+            --chunk-mp4 "work/chunks/chunk_${CHUNK_PAD}.mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.chunk }}
+          path: work/chunks
+          retention-days: 1
+          compression-level: 0
+
+  encode_and_publish:
+    name: "4-6. Encode, Validate QC & Publish"
+    needs: [validate, prepare_assets, render_frames]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - name: Ensure FFmpeg is installed
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          fi
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: prepared-bundle
+          path: work/prepared
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          path: work/chunks
+          merge-multiple: true
+      - name: Concatenate chunks, mux audio, and run QC gate
+        id: encode_qc
+        env:
+          UPSTREAM_RENDER: ${{ needs.render_frames.result }}
+          VIDEO_ID: ${{ needs.validate.outputs.video_id }}
+          PROFILE: ${{ needs.validate.outputs.profile }}
+          MIN_DUR: ${{ needs.prepare_assets.outputs.total_duration }}
+        run: |
+          mkdir -p output
+          if [ "$UPSTREAM_RENDER" != "success" ]; then
+            echo "{\"ok\": false, \"error\": \"Upstream render_frames failed ($UPSTREAM_RENDER)\"}" > output/qc_report.json
+            exit 1
+          fi
+          npx tsx src/cli.ts encode \
+            --chunks-dir work/chunks \
+            --audio work/prepared/mix.wav \
+            --out "output/${VIDEO_ID}.mp4" \
+            --profile "$PROFILE"
+          npx tsx src/cli.ts qc \
+            --video "output/${VIDEO_ID}.mp4" \
+            --profile "$PROFILE" \
+            --min-duration "$MIN_DUR" \
+            --out output/qc_report.json
+          cp work/prepared/prepare_report.json output/prepare_report.json || true
+          cp work/chunks/preview_frame_0.png output/preview.png || true
+      - name: Write GitHub Step Summary
+        if: always()
+        run: |
+          echo "## Pixel Animation Studio Render Report (${{ needs.validate.outputs.video_id }})" >> "$GITHUB_STEP_SUMMARY"
+          echo '```json' >> "$GITHUB_STEP_SUMMARY"
+          cat output/qc_report.json >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pixel-video-${{ needs.validate.outputs.video_id }}-${{ needs.validate.outputs.profile }}
+          path: output/
+          retention-days: 14
+      - name: Publish GitHub Release (optional, only when QC passes)
+        if: ${{ inputs.publish_release == true && steps.encode_qc.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VIDEO_ID: ${{ needs.validate.outputs.video_id }}
+        run: |
+          TAG="video-${VIDEO_ID}-${GITHUB_RUN_NUMBER}"
+          gh release create "$TAG" "output/${VIDEO_ID}.mp4" output/qc_report.json \
+            --title "Pixel Video: ${VIDEO_ID}" \
+            --notes "Automated HD Pixel Art render (${{ needs.validate.outputs.profile }})"

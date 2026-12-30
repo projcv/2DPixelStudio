@@ -1,0 +1,3 @@
+# Optional Python wrapper dependencies (core engine runs on Node.js + FFmpeg)
+# Install edge-tts if Vietnamese neural TTS is desired during audio synthesis
+edge-tts>=6.1.12

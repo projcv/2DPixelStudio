@@ -1,0 +1,33 @@
+{
+  "engineVersion": "1.0.0",
+  "defaultBackend": "auto",
+  "supportedBackends": ["software", "pixi"],
+  "pixelRules": {
+    "nearestNeighborOnly": true,
+    "integerScaling": true,
+    "dithering": "bayer4x4",
+    "outlineMode": "pixel-1px",
+    "alphaThreshold": 128
+  },
+  "audio": {
+    "defaultSampleRate": 44100,
+    "duckingThresholdDb": -28,
+    "duckingRatio": 4.0,
+    "duckingAttackMs": 40,
+    "duckingReleaseMs": 280,
+    "bgmDefaultVolume": 0.35,
+    "bgmDuckedVolume": 0.12,
+    "dialogueDefaultVolume": 1.0,
+    "sfxDefaultVolume": 0.85,
+    "fadeInSec": 0.4,
+    "fadeOutSec": 0.8
+  },
+  "checkpoints": {
+    "intervalFrames": 30,
+    "cleanupTempFrames": true
+  },
+  "cache": {
+    "directory": ".cache/pixel-studio",
+    "hashAlgorithm": "sha256"
+  }
+}

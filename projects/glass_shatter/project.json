@@ -1,0 +1,221 @@
+{
+  "schemaVersion": "1.0.0",
+  "videoId": "bullet_vs_glass_hd",
+  "title": "Đạn Bắn Vào Kính: Bụp → Keng Keng → Choang!",
+  "description": "Hybrid AI-generated HD Pixel Art environments + real-time procedural glass fracture/shatter physics, supersonic bullet trajectory, camera shake, and retro pixel BỤP/KENG/CHOANG SFX.",
+  "seed": 2026,
+  "profile": "production",
+  "characters": [],
+  "assets": {
+    "schemaVersion": "1.0.0",
+    "assets": [
+      {
+        "id": "bg_garden_hd",
+        "kind": "environment",
+        "source": "ai_generated",
+        "path": "../../assets/environments/garden_courtyard_hd.png",
+        "pixelGrid": 1,
+        "version": "1.0.0",
+        "metadata": { "targetWidth": 360, "targetHeight": 640 }
+      },
+      {
+        "id": "bg_lab_hd",
+        "kind": "environment",
+        "source": "ai_generated",
+        "path": "../../assets/environments/ballistics_lab_hd.png",
+        "pixelGrid": 1,
+        "version": "1.0.0",
+        "metadata": { "targetWidth": 360, "targetHeight": 640 }
+      }
+    ]
+  },
+  "globalAudio": [
+    {
+      "id": "bgm_lab",
+      "kind": "bgm",
+      "synthPreset": "bgm_pixel_science",
+      "startTime": 0,
+      "volume": 0.28,
+      "fadeIn": 0.2,
+      "fadeOut": 0.6,
+      "loop": true
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_01_realtime_shot",
+      "title": "Bụp! → Keng Keng! → Choang!",
+      "startTime": 0,
+      "duration": 3.2,
+      "environment": {
+        "name": "garden_window_realtime",
+        "timeOfDay": "day",
+        "backgroundColor": "#6ec3e8",
+        "layers": [
+          { "id": "s1_bg", "kind": "image", "assetId": "bg_garden_hd", "parallax": 0.35, "zIndex": 0, "scrollSpeed": { "x": 0, "y": 0 }, "opacity": 1, "params": {} },
+          {
+            "id": "s1_glass",
+            "kind": "glass_pane",
+            "parallax": 1.0,
+            "zIndex": 15,
+            "scrollSpeed": { "x": 0, "y": 0 },
+            "opacity": 1,
+            "params": {
+              "paneX": 36,
+              "paneY": 108,
+              "paneW": 288,
+              "paneH": 360,
+              "impactX": 182,
+              "impactY": 286,
+              "crackStartTime": 0.62,
+              "shatterTime": 1.38,
+              "slowMoFactor": 1.0
+            }
+          }
+        ]
+      },
+      "characters": [],
+      "objects": [
+        {
+          "id": "bullet_rt",
+          "name": "Supersonic Bullet",
+          "kind": "bullet",
+          "x": -40,
+          "y": 278,
+          "width": 26,
+          "height": 14,
+          "color": "#de8a40",
+          "accentColor": "#ebc654",
+          "zIndex": 28,
+          "gravity": 0,
+          "vx": 0,
+          "vy": 0,
+          "leaveTrail": true,
+          "trailColor": "#ffe9a8"
+        }
+      ],
+      "animationTracks": [
+        { "targetType": "object", "targetId": "bullet_rt", "startTime": 0.25, "endTime": 0.62, "fromX": -36, "fromY": 279, "toX": 168, "toY": 279, "easing": "linear", "loop": false, "playbackSpeed": 1 },
+        { "targetType": "object", "targetId": "bullet_rt", "startTime": 0.62, "endTime": 1.38, "fromX": 168, "fromY": 279, "toX": 176, "toY": 279, "easing": "easeOut", "loop": false, "playbackSpeed": 1 },
+        { "targetType": "object", "targetId": "bullet_rt", "startTime": 1.38, "endTime": 1.75, "fromX": 176, "fromY": 279, "toX": 410, "toY": 286, "easing": "linear", "loop": false, "playbackSpeed": 1 }
+      ],
+      "cameraTracks": [
+        { "time": 0, "x": 180, "y": 320, "zoom": 1.0, "shakeIntensity": 0, "shakeDuration": 0 },
+        { "time": 0.62, "x": 180, "y": 310, "zoom": 1.05, "easing": "easeOut", "shakeIntensity": 5, "shakeDuration": 0.28 },
+        { "time": 1.38, "x": 180, "y": 300, "zoom": 1.12, "easing": "easeOut", "shakeIntensity": 11, "shakeDuration": 0.55 },
+        { "time": 2.9, "x": 180, "y": 320, "zoom": 1.02, "easing": "easeInOut", "shakeIntensity": 0, "shakeDuration": 0 }
+      ],
+      "lighting": { "ambientColor": "#ffffff", "ambientIntensity": 0.98, "lights": [] },
+      "particles": [
+        { "id": "s1_muzzle_smoke", "kind": "smoke", "x": 12, "y": 284, "width": 30, "height": 24, "density": 24, "directionDeg": 0, "speed": 65, "lifetime": 0.7, "startTime": 0.25, "endTime": 0.95, "zIndex": 40 },
+        { "id": "s1_impact_sparks", "kind": "sparks", "x": 182, "y": 286, "width": 20, "height": 20, "density": 48, "directionDeg": -90, "speed": 120, "lifetime": 0.8, "startTime": 0.62, "endTime": 1.45, "color": "#e8fbff", "secondaryColor": "#ffd970", "zIndex": 45 },
+        { "id": "s1_glass_dust", "kind": "dust", "x": 182, "y": 286, "width": 160, "height": 180, "density": 58, "directionDeg": 90, "speed": 95, "lifetime": 1.6, "startTime": 1.38, "color": "#e8f8ff", "secondaryColor": "#9edcf5", "zIndex": 44 }
+      ],
+      "hud": {
+        "timeBadge": "> REALTIME",
+        "callouts": [
+          { "id": "c_hit", "label": "BỤP! VA CHẠM", "targetX": 182, "targetY": 286, "labelX": 22, "labelY": 72, "startTime": 0.62, "endTime": 1.35, "color": "#ffe270" },
+          { "id": "c_shat", "label": "CHOANG! VỠ VỤN", "targetX": 182, "targetY": 286, "labelX": 165, "labelY": 72, "startTime": 1.42, "endTime": 2.95, "color": "#b8f2ff" }
+        ],
+        "subtitle": []
+      },
+      "audioCues": [
+        { "id": "a_bup", "kind": "sfx", "synthPreset": "sfx_pixel_gunshot", "startTime": 0.25, "duration": 0.35, "volume": 1.0, "fadeIn": 0, "fadeOut": 0.04, "loop": false },
+        { "id": "a_keng1", "kind": "sfx", "synthPreset": "sfx_pixel_ping", "startTime": 0.62, "duration": 0.35, "volume": 0.92, "fadeIn": 0, "fadeOut": 0.05, "loop": false },
+        { "id": "a_keng2", "kind": "sfx", "synthPreset": "sfx_pixel_ping", "startTime": 0.96, "duration": 0.38, "volume": 0.95, "fadeIn": 0, "fadeOut": 0.05, "loop": false },
+        { "id": "a_choang", "kind": "sfx", "synthPreset": "sfx_pixel_shatter", "startTime": 1.38, "duration": 1.3, "volume": 1.0, "fadeIn": 0, "fadeOut": 0.15, "loop": false }
+      ],
+      "transitionIn": { "type": "fade", "duration": 0.2, "color": "#0d0d14" }
+    },
+    {
+      "id": "scene_02_slowmo_lab",
+      "title": "Quay Chậm Phân Tích Vết Nứt Kính",
+      "startTime": 3.2,
+      "duration": 4.2,
+      "environment": {
+        "name": "ballistics_lab_slowmo",
+        "timeOfDay": "macro",
+        "backgroundColor": "#0c1017",
+        "layers": [
+          { "id": "s2_bg", "kind": "image", "assetId": "bg_lab_hd", "parallax": 0.25, "zIndex": 0, "scrollSpeed": { "x": 0, "y": 0 }, "opacity": 1, "params": {} },
+          {
+            "id": "s2_glass",
+            "kind": "glass_pane",
+            "parallax": 1.0,
+            "zIndex": 15,
+            "scrollSpeed": { "x": 0, "y": 0 },
+            "opacity": 1,
+            "params": {
+              "paneX": 42,
+              "paneY": 116,
+              "paneW": 276,
+              "paneH": 360,
+              "impactX": 180,
+              "impactY": 294,
+              "crackStartTime": 0.95,
+              "shatterTime": 2.45,
+              "slowMoFactor": 0.32
+            }
+          }
+        ]
+      },
+      "characters": [],
+      "objects": [
+        {
+          "id": "bullet_slow",
+          "name": "Bullet SlowMo",
+          "kind": "bullet",
+          "x": 18,
+          "y": 286,
+          "width": 34,
+          "height": 18,
+          "color": "#de8a40",
+          "accentColor": "#ebc654",
+          "zIndex": 28,
+          "gravity": 0,
+          "vx": 0,
+          "vy": 0,
+          "leaveTrail": true,
+          "trailColor": "#ffdf88"
+        }
+      ],
+      "animationTracks": [
+        { "targetType": "object", "targetId": "bullet_slow", "startTime": 0.15, "endTime": 0.95, "fromX": 12, "fromY": 285, "toX": 158, "toY": 285, "easing": "easeOut", "loop": false, "playbackSpeed": 1 },
+        { "targetType": "object", "targetId": "bullet_slow", "startTime": 0.95, "endTime": 2.45, "fromX": 158, "fromY": 285, "toX": 170, "toY": 285, "easing": "linear", "loop": false, "playbackSpeed": 1 },
+        { "targetType": "object", "targetId": "bullet_slow", "startTime": 2.45, "endTime": 4.0, "fromX": 170, "fromY": 285, "toX": 350, "toY": 292, "easing": "easeIn", "loop": false, "playbackSpeed": 1 }
+      ],
+      "cameraTracks": [
+        { "time": 0, "x": 180, "y": 310, "zoom": 1.04, "shakeIntensity": 0, "shakeDuration": 0 },
+        { "time": 0.95, "x": 180, "y": 295, "zoom": 1.22, "easing": "easeInOut", "shakeIntensity": 5, "shakeDuration": 0.35 },
+        { "time": 2.45, "x": 180, "y": 295, "zoom": 1.16, "easing": "easeOut", "shakeIntensity": 9, "shakeDuration": 0.6 }
+      ],
+      "lighting": {
+        "ambientColor": "#f2f8ff",
+        "ambientIntensity": 0.92,
+        "lights": [
+          { "id": "s2_hit_glow", "kind": "glow", "color": "#8ee8ff", "intensity": 0.65, "x": 180, "y": 294, "radius": 115, "flickerSpeed": 5, "flickerAmount": 0.14, "castContactShadow": false }
+        ]
+      },
+      "particles": [
+        { "id": "s2_sparks", "kind": "sparks", "x": 180, "y": 294, "width": 26, "height": 26, "density": 55, "directionDeg": -90, "speed": 75, "lifetime": 1.6, "startTime": 0.95, "color": "#ffffff", "secondaryColor": "#7ee8ff", "zIndex": 45 }
+      ],
+      "hud": {
+        "timeBadge": "> SLOW 1000 FPS",
+        "callouts": [
+          { "id": "c_bul", "label": "VIÊN ĐẠN ĐỒNG", "targetX": 148, "targetY": 292, "labelX": 16, "labelY": 82, "startTime": 0.35, "endTime": 1.45, "color": "#ffdf88" },
+          { "id": "c_crk", "label": "SÓNG NỨT MẠNG NHỆN", "targetX": 225, "targetY": 255, "labelX": 165, "labelY": 82, "startTime": 1.25, "endTime": 2.42, "color": "#ffffff" },
+          { "id": "c_exp", "label": "GIẢI PHÓNG ỨNG SUẤT", "targetX": 180, "targetY": 310, "labelX": 95, "labelY": 525, "startTime": 2.55, "endTime": 4.0, "color": "#8ee8ff" }
+        ],
+        "subtitle": []
+      },
+      "audioCues": [
+        { "id": "s2_rew", "kind": "sfx", "synthPreset": "sfx_rewind", "startTime": 0.0, "duration": 0.35, "volume": 0.75, "fadeIn": 0, "fadeOut": 0.05, "loop": false },
+        { "id": "s2_k1", "kind": "sfx", "synthPreset": "sfx_pixel_ping", "startTime": 0.95, "duration": 0.45, "volume": 0.92, "fadeIn": 0, "fadeOut": 0.06, "loop": false },
+        { "id": "s2_k2", "kind": "sfx", "synthPreset": "sfx_pixel_ping", "startTime": 1.55, "duration": 0.45, "volume": 0.95, "fadeIn": 0, "fadeOut": 0.06, "loop": false },
+        { "id": "s2_k3", "kind": "sfx", "synthPreset": "sfx_pixel_ping", "startTime": 2.05, "duration": 0.35, "volume": 0.98, "fadeIn": 0, "fadeOut": 0.05, "loop": false },
+        { "id": "s2_shat", "kind": "sfx", "synthPreset": "sfx_pixel_shatter", "startTime": 2.45, "duration": 1.5, "volume": 1.0, "fadeIn": 0, "fadeOut": 0.2, "loop": false }
+      ],
+      "transitionIn": { "type": "rewind_glitch", "duration": 0.35, "color": "#0d0d14" }
+    }
+  ]
+}

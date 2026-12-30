@@ -1,0 +1,339 @@
+{
+  "schemaVersion": "1.0.0",
+  "videoId": "pain_reception_pixels",
+  "title": "Explaining Pain Reception With Pixels",
+  "description": "30-second seamless-loop 180x320 (6x nearest-neighbor -> 1080x1920@30fps) pixel-art scientific explainer reverse-engineered from Explaining_Pain_reception_with_pixels.mp4.",
+  "seed": 2026,
+  "profile": "explainer",
+  "characters": [],
+  "assets": { "schemaVersion": "1.0.0", "assets": [] },
+  "globalAudio": [
+    {
+      "id": "bgm_sci",
+      "kind": "bgm",
+      "synthPreset": "bgm_pixel_science",
+      "startTime": 0,
+      "volume": 0.30,
+      "fadeIn": 0.25,
+      "fadeOut": 0.6,
+      "loop": true
+    }
+  ],
+  "scenes": [
+    {
+      "id": "beat_01_foot_lego",
+      "title": "Step on LEGO - OUCH!",
+      "startTime": 0,
+      "duration": 3.0,
+      "environment": {
+        "name": "foot_lego_step",
+        "timeOfDay": "macro",
+        "backgroundColor": "#11151b",
+        "layers": [
+          { "id": "b1", "kind": "explainer_module", "parallax": 1.0, "zIndex": 2, "scrollSpeed": { "x": 0, "y": 0 }, "opacity": 1, "params": { "module": "foot_lego", "mode": "step" } }
+        ]
+      },
+      "characters": [],
+      "objects": [],
+      "animationTracks": [],
+      "cameraTracks": [
+        { "time": 0, "x": 90, "y": 160, "zoom": 1.0, "shakeIntensity": 0, "shakeDuration": 0 },
+        { "time": 0.55, "x": 90, "y": 160, "zoom": 1.0, "shakeIntensity": 5, "shakeDuration": 0.25 }
+      ],
+      "lighting": { "ambientColor": "#ffffff", "ambientIntensity": 1.0, "lights": [] },
+      "particles": [],
+      "hud": {
+        "bigTitles": [
+          { "text": "OUCH!", "x": 14, "y": 36, "scale": 3, "color": "#ffd858", "startTime": 0.58, "endTime": 2.95 }
+        ],
+        "reticles": [
+          { "x": 78, "y": 192, "w": 46, "h": 34, "color": "#74f5d6", "startTime": 1.0, "endTime": 2.95 }
+        ],
+        "callouts": [],
+        "subtitle": []
+      },
+      "audioCues": [
+        { "id": "a1_stomp", "kind": "sfx", "synthPreset": "sfx_pixel_sting", "startTime": 0.55, "duration": 0.35, "volume": 0.95, "fadeIn": 0, "fadeOut": 0.05, "loop": false },
+        { "id": "a1_ret", "kind": "sfx", "synthPreset": "sfx_pixel_ping", "startTime": 1.0, "duration": 0.25, "volume": 0.65, "fadeIn": 0, "fadeOut": 0.04, "loop": false }
+      ],
+      "transitionIn": { "type": "cut", "duration": 0, "color": "#11151b" }
+    },
+    {
+      "id": "beat_02_skin_sensors",
+      "title": "Skin Cross-Section & Pain Sensors",
+      "startTime": 3.0,
+      "duration": 3.2,
+      "environment": {
+        "name": "skin_nociceptors",
+        "timeOfDay": "macro",
+        "backgroundColor": "#11151b",
+        "layers": [
+          { "id": "b2", "kind": "explainer_module", "parallax": 1.0, "zIndex": 2, "scrollSpeed": { "x": 0, "y": 0 }, "opacity": 1, "params": { "module": "skin_nociceptors" } }
+        ]
+      },
+      "characters": [],
+      "objects": [],
+      "animationTracks": [],
+      "cameraTracks": [{ "time": 0, "x": 90, "y": 160, "zoom": 1.0, "shakeIntensity": 0, "shakeDuration": 0 }],
+      "lighting": { "ambientColor": "#ffffff", "ambientIntensity": 1.0, "lights": [] },
+      "particles": [],
+      "hud": {
+        "bigTitles": [],
+        "reticles": [],
+        "callouts": [
+          { "id": "c_fat", "label": "FAT", "targetX": 52, "targetY": 102, "labelX": 10, "labelY": 56, "startTime": 0.45, "endTime": 3.1, "color": "#ffffff" },
+          { "id": "c_nerve", "label": "NERVE", "targetX": 42, "targetY": 124, "labelX": 10, "labelY": 102, "startTime": 0.85, "endTime": 3.1, "color": "#ffe880" },
+          { "id": "c_sens", "label": "PAIN SENSORS", "targetX": 82, "targetY": 188, "labelX": 92, "labelY": 108, "startTime": 1.25, "endTime": 3.1, "color": "#ffbc68" }
+        ],
+        "subtitle": []
+      },
+      "audioCues": [
+        { "id": "a2_open", "kind": "sfx", "synthPreset": "sfx_whoosh", "startTime": 0.0, "duration": 0.35, "volume": 0.65, "fadeIn": 0, "fadeOut": 0.05, "loop": false },
+        { "id": "a2_t1", "kind": "sfx", "synthPreset": "sfx_pixel_type", "startTime": 0.45, "duration": 0.35, "volume": 0.6, "fadeIn": 0, "fadeOut": 0.04, "loop": false },
+        { "id": "a2_t2", "kind": "sfx", "synthPreset": "sfx_pixel_type", "startTime": 1.25, "duration": 0.45, "volume": 0.6, "fadeIn": 0, "fadeOut": 0.04, "loop": false }
+      ],
+      "transitionIn": { "type": "split_open", "duration": 0.38, "color": "#11151b" }
+    },
+    {
+      "id": "beat_03_ion_signal",
+      "title": "Sodium Rushes In -> SIGNAL!",
+      "startTime": 6.2,
+      "duration": 3.6,
+      "environment": {
+        "name": "ion_channel",
+        "timeOfDay": "macro",
+        "backgroundColor": "#7a2a44",
+        "layers": [
+          { "id": "b3", "kind": "explainer_module", "parallax": 1.0, "zIndex": 2, "scrollSpeed": { "x": 0, "y": 0 }, "opacity": 1, "params": { "module": "ion_channel" } }
+        ]
+      },
+      "characters": [],
+      "objects": [],
+      "animationTracks": [],
+      "cameraTracks": [
+        { "time": 0, "x": 90, "y": 160, "zoom": 1.0, "shakeIntensity": 0, "shakeDuration": 0 },
+        { "time": 1.35, "x": 90, "y": 160, "zoom": 1.0, "shakeIntensity": 4, "shakeDuration": 0.3 }
+      ],
+      "lighting": { "ambientColor": "#ffffff", "ambientIntensity": 1.0, "lights": [] },
+      "particles": [],
+      "hud": {
+        "bigTitles": [
+          { "text": "SIGNAL!", "x": -1, "y": 24, "scale": 3, "color": "#ffe270", "startTime": 1.35, "endTime": 3.55 }
+        ],
+        "reticles": [],
+        "callouts": [
+          { "id": "c_na", "label": "SODIUM RUSHES IN", "targetX": 62, "targetY": 236, "labelX": 10, "labelY": 292, "startTime": 0.95, "endTime": 3.5, "color": "#a8dcff" }
+        ],
+        "subtitle": []
+      },
+      "audioCues": [
+        { "id": "a3_bub", "kind": "sfx", "synthPreset": "sfx_pixel_bubble", "startTime": 0.85, "duration": 1.2, "volume": 0.78, "fadeIn": 0.04, "fadeOut": 0.08, "loop": false },
+        { "id": "a3_zap", "kind": "sfx", "synthPreset": "sfx_pixel_ping", "startTime": 1.35, "duration": 0.45, "volume": 0.95, "fadeIn": 0, "fadeOut": 0.05, "loop": false }
+      ],
+      "transitionIn": { "type": "fade", "duration": 0.25, "color": "#11151b" }
+    },
+    {
+      "id": "beat_04_body_race",
+      "title": "FAST 20 M/S vs SLOW 1 M/S",
+      "startTime": 9.8,
+      "duration": 3.8,
+      "environment": {
+        "name": "body_nerve_race",
+        "timeOfDay": "macro",
+        "backgroundColor": "#11151b",
+        "layers": [
+          { "id": "b4", "kind": "explainer_module", "parallax": 1.0, "zIndex": 2, "scrollSpeed": { "x": 0, "y": 0 }, "opacity": 1, "params": { "module": "body_nerve_race" } }
+        ]
+      },
+      "characters": [],
+      "objects": [],
+      "animationTracks": [],
+      "cameraTracks": [{ "time": 0, "x": 90, "y": 160, "zoom": 1.0, "shakeIntensity": 0, "shakeDuration": 0 }],
+      "lighting": { "ambientColor": "#ffffff", "ambientIntensity": 1.0, "lights": [] },
+      "particles": [],
+      "hud": {
+        "bigTitles": [],
+        "reticles": [],
+        "callouts": [
+          { "id": "c_spine", "label": "SPINAL CORD", "targetX": 90, "targetY": 154, "labelX": 100, "labelY": 122, "startTime": 1.45, "endTime": 3.7, "color": "#ffffff" }
+        ],
+        "subtitle": []
+      },
+      "audioCues": [
+        { "id": "a4_whoosh", "kind": "sfx", "synthPreset": "sfx_whoosh", "startTime": 0.2, "duration": 1.1, "volume": 0.65, "fadeIn": 0.05, "fadeOut": 0.1, "loop": false },
+        { "id": "a4_type", "kind": "sfx", "synthPreset": "sfx_pixel_type", "startTime": 1.45, "duration": 0.4, "volume": 0.6, "fadeIn": 0, "fadeOut": 0.04, "loop": false }
+      ],
+      "transitionIn": { "type": "fade", "duration": 0.25, "color": "#11151b" }
+    },
+    {
+      "id": "beat_05_spinal_reflex",
+      "title": "REFLEX! Before You Feel Pain",
+      "startTime": 13.6,
+      "duration": 4.0,
+      "environment": {
+        "name": "spinal_reflex",
+        "timeOfDay": "macro",
+        "backgroundColor": "#11151b",
+        "layers": [
+          { "id": "b5", "kind": "explainer_module", "parallax": 1.0, "zIndex": 2, "scrollSpeed": { "x": 0, "y": 0 }, "opacity": 1, "params": { "module": "spinal_reflex" } }
+        ]
+      },
+      "characters": [],
+      "objects": [],
+      "animationTracks": [],
+      "cameraTracks": [{ "time": 0, "x": 90, "y": 160, "zoom": 1.0, "shakeIntensity": 0, "shakeDuration": 0 }],
+      "lighting": { "ambientColor": "#ffffff", "ambientIntensity": 1.0, "lights": [] },
+      "particles": [],
+      "hud": {
+        "bigTitles": [
+          { "text": "REFLEX!", "x": -1, "y": 212, "scale": 3, "color": "#ff6e54", "startTime": 1.15, "endTime": 3.9 },
+          { "text": "BEFORE YOU FEEL PAIN", "x": -1, "y": 238, "scale": 1, "color": "#ffffff", "startTime": 1.35, "endTime": 3.9 }
+        ],
+        "reticles": [],
+        "callouts": [
+          { "id": "c_sc", "label": "SPINAL CORD", "targetX": 122, "targetY": 108, "labelX": 96, "labelY": 44, "startTime": 0.4, "endTime": 2.0, "color": "#ffffff" },
+          { "id": "c_br", "label": "TO THE BRAIN", "targetX": 138, "targetY": 116, "labelX": 92, "labelY": 52, "startTime": 2.1, "endTime": 3.9, "color": "#ffbe70" }
+        ],
+        "subtitle": []
+      },
+      "audioCues": [
+        { "id": "a5_open", "kind": "sfx", "synthPreset": "sfx_whoosh", "startTime": 0.0, "duration": 0.35, "volume": 0.65, "fadeIn": 0, "fadeOut": 0.05, "loop": false },
+        { "id": "a5_snap", "kind": "sfx", "synthPreset": "sfx_pixel_ping", "startTime": 1.15, "duration": 0.35, "volume": 0.9, "fadeIn": 0, "fadeOut": 0.05, "loop": false }
+      ],
+      "transitionIn": { "type": "split_open", "duration": 0.38, "color": "#11151b" }
+    },
+    {
+      "id": "beat_06_brain_pain",
+      "title": "Brain Processes Pain - OUCH!",
+      "startTime": 17.6,
+      "duration": 3.8,
+      "environment": {
+        "name": "brain_pain",
+        "timeOfDay": "macro",
+        "backgroundColor": "#11151b",
+        "layers": [
+          { "id": "b6", "kind": "explainer_module", "parallax": 1.0, "zIndex": 2, "scrollSpeed": { "x": 0, "y": 0 }, "opacity": 1, "params": { "module": "brain_pain" } }
+        ]
+      },
+      "characters": [],
+      "objects": [],
+      "animationTracks": [],
+      "cameraTracks": [
+        { "time": 0, "x": 90, "y": 160, "zoom": 1.0, "shakeIntensity": 0, "shakeDuration": 0 },
+        { "time": 1.35, "x": 90, "y": 160, "zoom": 1.0, "shakeIntensity": 4, "shakeDuration": 0.25 }
+      ],
+      "lighting": { "ambientColor": "#ffffff", "ambientIntensity": 1.0, "lights": [] },
+      "particles": [],
+      "hud": {
+        "bigTitles": [
+          { "text": "OUCH!", "x": 10, "y": 244, "scale": 2, "color": "#ffd858", "startTime": 1.5, "endTime": 3.7 }
+        ],
+        "reticles": [],
+        "callouts": [
+          { "id": "c_where", "label": "WHERE DOES IT HURT?", "targetX": 116, "targetY": 90, "labelX": 48, "labelY": 38, "startTime": 1.4, "endTime": 3.7, "color": "#ffe278" },
+          { "id": "c_bad", "label": "HOW BAD IS IT?", "targetX": 92, "targetY": 128, "labelX": 8, "labelY": 86, "startTime": 1.75, "endTime": 3.7, "color": "#ff9888" }
+        ],
+        "subtitle": []
+      },
+      "audioCues": [
+        { "id": "a6_hit", "kind": "sfx", "synthPreset": "sfx_pixel_sting", "startTime": 1.35, "duration": 0.4, "volume": 0.9, "fadeIn": 0, "fadeOut": 0.05, "loop": false },
+        { "id": "a6_t1", "kind": "sfx", "synthPreset": "sfx_pixel_type", "startTime": 1.45, "duration": 0.45, "volume": 0.6, "fadeIn": 0, "fadeOut": 0.04, "loop": false }
+      ],
+      "transitionIn": { "type": "fade", "duration": 0.25, "color": "#11151b" }
+    },
+    {
+      "id": "beat_07_rubbing_helps",
+      "title": "RUBBING HELPS!",
+      "startTime": 21.4,
+      "duration": 2.8,
+      "environment": {
+        "name": "foot_rubbing",
+        "timeOfDay": "macro",
+        "backgroundColor": "#11151b",
+        "layers": [
+          { "id": "b7", "kind": "explainer_module", "parallax": 1.0, "zIndex": 2, "scrollSpeed": { "x": 0, "y": 0 }, "opacity": 1, "params": { "module": "foot_lego", "mode": "rub" } }
+        ]
+      },
+      "characters": [],
+      "objects": [],
+      "animationTracks": [],
+      "cameraTracks": [{ "time": 0, "x": 90, "y": 160, "zoom": 1.0, "shakeIntensity": 0, "shakeDuration": 0 }],
+      "lighting": { "ambientColor": "#ffffff", "ambientIntensity": 1.0, "lights": [] },
+      "particles": [],
+      "hud": {
+        "bigTitles": [
+          { "text": "RUBBING HELPS!", "x": -1, "y": 24, "scale": 2, "color": "#8ee8ff", "startTime": 0.15, "endTime": 2.75 }
+        ],
+        "reticles": [],
+        "callouts": [],
+        "subtitle": []
+      },
+      "audioCues": [
+        { "id": "a7_rub", "kind": "sfx", "synthPreset": "sfx_whoosh", "startTime": 0.4, "duration": 1.6, "volume": 0.55, "fadeIn": 0.1, "fadeOut": 0.2, "loop": false }
+      ],
+      "transitionIn": { "type": "wipe", "duration": 0.28, "color": "#11151b" }
+    },
+    {
+      "id": "beat_08_gate_and_loop",
+      "title": "Touch Closes The Gate -> LESS PAIN!",
+      "startTime": 24.2,
+      "duration": 3.2,
+      "environment": {
+        "name": "spinal_gate",
+        "timeOfDay": "macro",
+        "backgroundColor": "#11151b",
+        "layers": [
+          { "id": "b8", "kind": "explainer_module", "parallax": 1.0, "zIndex": 2, "scrollSpeed": { "x": 0, "y": 0 }, "opacity": 1, "params": { "module": "spinal_gate" } }
+        ]
+      },
+      "characters": [],
+      "objects": [],
+      "animationTracks": [],
+      "cameraTracks": [{ "time": 0, "x": 90, "y": 160, "zoom": 1.0, "shakeIntensity": 0, "shakeDuration": 0 }],
+      "lighting": { "ambientColor": "#ffffff", "ambientIntensity": 1.0, "lights": [] },
+      "particles": [],
+      "hud": {
+        "bigTitles": [
+          { "text": "LESS PAIN!", "x": -1, "y": 22, "scale": 2, "color": "#96e8ff", "startTime": 0.65, "endTime": 3.15 }
+        ],
+        "reticles": [],
+        "callouts": [
+          { "id": "c_p", "label": "PAIN", "targetX": 22, "targetY": 108, "labelX": 8, "labelY": 52, "startTime": 0.2, "endTime": 3.1, "color": "#ffe278" },
+          { "id": "c_t", "label": "TOUCH", "targetX": 30, "targetY": 140, "labelX": 8, "labelY": 198, "startTime": 0.35, "endTime": 3.1, "color": "#8ee8ff" },
+          { "id": "c_g", "label": "TOUCH CLOSES THE GATE", "targetX": 67, "targetY": 96, "labelX": 22, "labelY": 274, "startTime": 0.9, "endTime": 3.1, "color": "#ffffff" }
+        ],
+        "subtitle": []
+      },
+      "audioCues": [
+        { "id": "a8_gate", "kind": "sfx", "synthPreset": "sfx_pixel_ping", "startTime": 0.85, "duration": 0.3, "volume": 0.85, "fadeIn": 0, "fadeOut": 0.04, "loop": false },
+        { "id": "a8_heal", "kind": "sfx", "synthPreset": "sfx_pixel_heal", "startTime": 1.2, "duration": 1.4, "volume": 0.8, "fadeIn": 0.02, "fadeOut": 0.25, "loop": false }
+      ],
+      "transitionIn": { "type": "fade", "duration": 0.25, "color": "#11151b" }
+    },
+    {
+      "id": "beat_09_heal_loop",
+      "title": "Healed - Seamless Loop",
+      "startTime": 27.4,
+      "duration": 2.6,
+      "environment": {
+        "name": "foot_heal_loop",
+        "timeOfDay": "macro",
+        "backgroundColor": "#11151b",
+        "layers": [
+          { "id": "b9", "kind": "explainer_module", "parallax": 1.0, "zIndex": 2, "scrollSpeed": { "x": 0, "y": 0 }, "opacity": 1, "params": { "module": "foot_lego", "mode": "heal" } }
+        ]
+      },
+      "characters": [],
+      "objects": [],
+      "animationTracks": [],
+      "cameraTracks": [{ "time": 0, "x": 90, "y": 160, "zoom": 1.0, "shakeIntensity": 0, "shakeDuration": 0 }],
+      "lighting": { "ambientColor": "#ffffff", "ambientIntensity": 1.0, "lights": [] },
+      "particles": [],
+      "hud": { "bigTitles": [], "reticles": [], "callouts": [], "subtitle": [] },
+      "audioCues": [
+        { "id": "a9_chime", "kind": "sfx", "synthPreset": "sfx_pixel_heal", "startTime": 0.3, "duration": 1.0, "volume": 0.65, "fadeIn": 0.02, "fadeOut": 0.2, "loop": false }
+      ],
+      "transitionIn": { "type": "fade", "duration": 0.3, "color": "#11151b" }
+    }
+  ]
+}

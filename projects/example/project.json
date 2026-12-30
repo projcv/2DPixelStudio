@@ -1,0 +1,247 @@
+{
+  "schemaVersion": "1.0.0",
+  "videoId": "bee_sting_explainer",
+  "title": "Cơ Chế Ong Đốt & Phản Ứng Tự Chữa Lành",
+  "description": "Pure visual cause-and-effect HD 2D Pixel Art explainer (360x640 -> 1080x1920@30fps) with zero narrator: distinct botanical trees, iconic striped honeybee, barbed stinger, glowing venom drops, biconcave red blood cells, spiky platelets, ruffled macrophages, spindle fibroblasts, and 16-bit pixel SFX.",
+  "seed": 2026,
+  "profile": "production",
+  "characters": [],
+  "assets": {
+    "schemaVersion": "1.0.0",
+    "assets": []
+  },
+  "globalAudio": [
+    {
+      "id": "bgm_science",
+      "kind": "bgm",
+      "synthPreset": "bgm_pixel_science",
+      "startTime": 0,
+      "volume": 0.42,
+      "fadeIn": 0.4,
+      "fadeOut": 0.8,
+      "loop": true
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_01_garden",
+      "title": "Vườn Hoa & Ong Mật",
+      "startTime": 0,
+      "duration": 3.2,
+      "environment": {
+        "name": "sunlit_botanical_garden",
+        "timeOfDay": "day",
+        "backgroundColor": "#6ec3e8",
+        "layers": [
+          { "id": "g_sky", "kind": "sky", "parallax": 0.08, "zIndex": 0, "scrollSpeed": { "x": 0, "y": 0 }, "opacity": 1, "params": {} },
+          { "id": "g_mnt", "kind": "mountains", "parallax": 0.25, "zIndex": 2, "scrollSpeed": { "x": 0, "y": 0 }, "opacity": 1, "params": {} },
+          { "id": "g_trees", "kind": "trees", "parallax": 0.6, "zIndex": 4, "scrollSpeed": { "x": 0, "y": 0 }, "opacity": 1, "params": {} },
+          { "id": "g_path", "kind": "cobblestone", "parallax": 1.0, "zIndex": 6, "scrollSpeed": { "x": 0, "y": 0 }, "opacity": 1, "params": {} }
+        ]
+      },
+      "characters": [],
+      "objects": [
+        { "id": "daisy_1", "name": "Daisy Flower", "kind": "flower", "x": 236, "y": 420, "width": 36, "height": 48, "color": "#fff8f0", "accentColor": "#f5be36", "zIndex": 20, "gravity": 0, "vx": 0, "vy": 0, "leaveTrail": false },
+        { "id": "daisy_2", "name": "Pink Blossom", "kind": "flower", "x": 74, "y": 456, "width": 32, "height": 44, "color": "#ff9eb8", "accentColor": "#ffe478", "zIndex": 19, "gravity": 0, "vx": 0, "vy": 0, "leaveTrail": false },
+        { "id": "honeybee", "name": "Honeybee", "kind": "bee", "x": 58, "y": 320, "width": 46, "height": 34, "color": "#f8c42a", "accentColor": "#221a1c", "zIndex": 28, "gravity": 0, "vx": 0, "vy": 0, "leaveTrail": true, "trailColor": "#ffffff" }
+      ],
+      "animationTracks": [
+        { "targetType": "object", "targetId": "honeybee", "startTime": 0.1, "endTime": 1.6, "fromX": 52, "fromY": 310, "toX": 182, "toY": 388, "easing": "easeInOut", "loop": false, "playbackSpeed": 1 },
+        { "targetType": "object", "targetId": "honeybee", "startTime": 1.6, "endTime": 3.0, "fromX": 182, "fromY": 388, "toX": 224, "toY": 402, "easing": "easeOut", "loop": false, "playbackSpeed": 1 }
+      ],
+      "cameraTracks": [
+        { "time": 0, "x": 180, "y": 320, "zoom": 1.0, "shakeIntensity": 0, "shakeDuration": 0 },
+        { "time": 2.8, "x": 205, "y": 370, "zoom": 1.24, "easing": "easeInOut", "shakeIntensity": 0, "shakeDuration": 0 }
+      ],
+      "lighting": { "ambientColor": "#fffdf5", "ambientIntensity": 0.98, "lights": [] },
+      "particles": [
+        { "id": "g_pollen", "kind": "floating", "x": 180, "y": 390, "width": 320, "height": 180, "density": 30, "directionDeg": -45, "speed": 14, "lifetime": 2.6, "startTime": 0, "color": "#fff2a6", "zIndex": 40 }
+      ],
+      "hud": {
+        "timeBadge": "> REALTIME",
+        "callouts": [
+          { "id": "c_bee", "label": "ONG MAT", "targetX": 195, "targetY": 392, "labelX": 36, "labelY": 165, "startTime": 0.7, "endTime": 2.9, "color": "#ffe270" },
+          { "id": "c_flw", "label": "HOA CUC", "targetX": 254, "targetY": 438, "labelX": 248, "labelY": 285, "startTime": 1.2, "endTime": 3.0, "color": "#ffffff" }
+        ],
+        "subtitle": []
+      },
+      "audioCues": [
+        { "id": "s1_buzz", "kind": "sfx", "synthPreset": "sfx_pixel_buzz", "startTime": 0.1, "duration": 2.8, "volume": 0.55, "fadeIn": 0.2, "fadeOut": 0.3, "loop": false },
+        { "id": "s1_type", "kind": "sfx", "synthPreset": "sfx_pixel_type", "startTime": 0.7, "duration": 0.45, "volume": 0.65, "fadeIn": 0, "fadeOut": 0.05, "loop": false }
+      ],
+      "transitionIn": { "type": "fade", "duration": 0.3, "color": "#0d0d14" }
+    },
+    {
+      "id": "scene_02_sting_impact",
+      "title": "Ngòi Độc Xuyên Qua Da",
+      "startTime": 3.2,
+      "duration": 3.6,
+      "environment": {
+        "name": "skin_cross_section_impact",
+        "timeOfDay": "macro",
+        "backgroundColor": "#0c1017",
+        "layers": [
+          { "id": "s2_cross", "kind": "cross_section", "parallax": 0.95, "zIndex": 2, "scrollSpeed": { "x": 0, "y": 0 }, "opacity": 1, "params": { "cavityDepth": 215 } }
+        ]
+      },
+      "characters": [],
+      "objects": [
+        { "id": "barbed_stinger", "name": "Barbed Stinger", "kind": "stinger", "x": 162, "y": 24, "width": 36, "height": 110, "color": "#3e2e2a", "accentColor": "#ebb02d", "zIndex": 28, "gravity": 0, "vx": 0, "vy": 0, "leaveTrail": false },
+        { "id": "venom_1", "name": "Venom Drop 1", "kind": "venom_drop", "x": 173, "y": 182, "width": 14, "height": 18, "color": "#96e842", "zIndex": 25, "gravity": 0, "vx": 0, "vy": 0, "leaveTrail": true, "trailColor": "#58a828" },
+        { "id": "venom_2", "name": "Venom Drop 2", "kind": "venom_drop", "x": 173, "y": 186, "width": 12, "height": 16, "color": "#b4f24a", "zIndex": 25, "gravity": 0, "vx": 0, "vy": 0, "leaveTrail": true, "trailColor": "#58a828" },
+        { "id": "venom_3", "name": "Venom Drop 3", "kind": "venom_drop", "x": 173, "y": 186, "width": 12, "height": 16, "color": "#96e842", "zIndex": 25, "gravity": 0, "vx": 0, "vy": 0, "leaveTrail": true, "trailColor": "#58a828" },
+        { "id": "rbc_1", "name": "Red Blood Cell 1", "kind": "rbc", "x": 42, "y": 330, "width": 20, "height": 16, "color": "#cd202c", "zIndex": 24, "gravity": 0, "vx": 0, "vy": 0, "leaveTrail": false },
+        { "id": "rbc_2", "name": "Red Blood Cell 2", "kind": "rbc", "x": 296, "y": 348, "width": 20, "height": 16, "color": "#cd202c", "zIndex": 24, "gravity": 0, "vx": 0, "vy": 0, "leaveTrail": false },
+        { "id": "rbc_3", "name": "Red Blood Cell 3", "kind": "rbc", "x": 96, "y": 390, "width": 18, "height": 14, "color": "#cd202c", "zIndex": 24, "gravity": 0, "vx": 0, "vy": 0, "leaveTrail": false }
+      ],
+      "animationTracks": [
+        { "targetType": "object", "targetId": "barbed_stinger", "startTime": 0.1, "endTime": 0.9, "fromX": 162, "fromY": 16, "toX": 162, "toY": 106, "easing": "easeOut", "loop": false, "playbackSpeed": 1 },
+        { "targetType": "object", "targetId": "venom_1", "startTime": 0.85, "endTime": 2.4, "fromX": 173, "fromY": 205, "toX": 173, "toY": 318, "easing": "easeOut", "loop": false, "playbackSpeed": 1 },
+        { "targetType": "object", "targetId": "venom_2", "startTime": 0.95, "endTime": 2.5, "fromX": 173, "fromY": 205, "toX": 124, "toY": 298, "easing": "easeOut", "loop": false, "playbackSpeed": 1 },
+        { "targetType": "object", "targetId": "venom_3", "startTime": 0.95, "endTime": 2.5, "fromX": 173, "fromY": 205, "toX": 224, "toY": 298, "easing": "easeOut", "loop": false, "playbackSpeed": 1 },
+        { "targetType": "object", "targetId": "rbc_1", "startTime": 1.2, "endTime": 3.4, "fromX": 42, "fromY": 330, "toX": 132, "toY": 310, "easing": "easeInOut", "loop": false, "playbackSpeed": 1 },
+        { "targetType": "object", "targetId": "rbc_2", "startTime": 1.2, "endTime": 3.4, "fromX": 296, "fromY": 348, "toX": 212, "toY": 316, "easing": "easeInOut", "loop": false, "playbackSpeed": 1 },
+        { "targetType": "object", "targetId": "rbc_3", "startTime": 1.4, "endTime": 3.4, "fromX": 96, "fromY": 390, "toX": 158, "toY": 352, "easing": "easeInOut", "loop": false, "playbackSpeed": 1 }
+      ],
+      "cameraTracks": [
+        { "time": 0, "x": 180, "y": 300, "zoom": 1.0, "shakeIntensity": 0, "shakeDuration": 0 },
+        { "time": 0.85, "x": 180, "y": 310, "zoom": 1.12, "easing": "easeOut", "shakeIntensity": 6, "shakeDuration": 0.4 },
+        { "time": 3.2, "x": 180, "y": 325, "zoom": 1.16, "easing": "easeInOut", "shakeIntensity": 0, "shakeDuration": 0 }
+      ],
+      "lighting": {
+        "ambientColor": "#f4f4ff",
+        "ambientIntensity": 0.90,
+        "lights": [
+          { "id": "s2_venom_glow", "kind": "glow", "color": "#a8ff52", "intensity": 0.55, "x": 180, "y": 285, "radius": 95, "flickerSpeed": 4, "flickerAmount": 0.14, "castContactShadow": false }
+        ]
+      },
+      "particles": [
+        { "id": "s2_venom_mist", "kind": "floating", "x": 180, "y": 260, "width": 90, "height": 90, "density": 36, "directionDeg": 90, "speed": 28, "lifetime": 1.6, "startTime": 0.85, "color": "#a6f542", "secondaryColor": "#d8ff78", "zIndex": 42 }
+      ],
+      "hud": {
+        "timeBadge": "> SLOW",
+        "callouts": [
+          { "id": "c_stinger", "label": "NGOI CO NGANH", "targetX": 180, "targetY": 165, "labelX": 18, "labelY": 72, "startTime": 0.45, "endTime": 2.1, "color": "#ffffff" },
+          { "id": "c_venom", "label": "NOC DOC BOM VAO", "targetX": 179, "targetY": 295, "labelX": 195, "labelY": 92, "startTime": 1.2, "endTime": 3.4, "color": "#c6ff68" },
+          { "id": "c_rbc", "label": "HONG CAU", "targetX": 136, "targetY": 322, "labelX": 20, "labelY": 425, "startTime": 1.9, "endTime": 3.5, "color": "#ff9aa2" }
+        ],
+        "subtitle": []
+      },
+      "audioCues": [
+        { "id": "s2_sting", "kind": "sfx", "synthPreset": "sfx_pixel_sting", "startTime": 0.75, "duration": 0.4, "volume": 0.9, "fadeIn": 0, "fadeOut": 0.05, "loop": false },
+        { "id": "s2_bubble", "kind": "sfx", "synthPreset": "sfx_pixel_bubble", "startTime": 1.0, "duration": 1.3, "volume": 0.7, "fadeIn": 0.05, "fadeOut": 0.1, "loop": false },
+        { "id": "s2_type1", "kind": "sfx", "synthPreset": "sfx_pixel_type", "startTime": 0.45, "duration": 0.45, "volume": 0.6, "fadeIn": 0, "fadeOut": 0.05, "loop": false },
+        { "id": "s2_type2", "kind": "sfx", "synthPreset": "sfx_pixel_type", "startTime": 1.2, "duration": 0.5, "volume": 0.6, "fadeIn": 0, "fadeOut": 0.05, "loop": false }
+      ],
+      "transitionIn": { "type": "rewind_glitch", "duration": 0.4, "color": "#0d0d14" }
+    },
+    {
+      "id": "scene_03_immune_response",
+      "title": "Tiểu Cầu & Đại Thực Bào Khóa Độc",
+      "startTime": 6.8,
+      "duration": 3.4,
+      "environment": {
+        "name": "skin_immune_defense",
+        "timeOfDay": "macro",
+        "backgroundColor": "#0c1017",
+        "layers": [
+          { "id": "s3_cross", "kind": "cross_section", "parallax": 0.95, "zIndex": 2, "scrollSpeed": { "x": 0, "y": 0 }, "opacity": 1, "params": { "cavityDepth": 215 } }
+        ]
+      },
+      "characters": [],
+      "objects": [
+        { "id": "pl_1", "name": "Platelet 1", "kind": "platelet", "x": 115, "y": 215, "width": 16, "height": 16, "color": "#e6dcff", "zIndex": 26, "gravity": 0, "vx": 0, "vy": 0, "leaveTrail": false },
+        { "id": "pl_2", "name": "Platelet 2", "kind": "platelet", "x": 235, "y": 210, "width": 16, "height": 16, "color": "#e6dcff", "zIndex": 26, "gravity": 0, "vx": 0, "vy": 0, "leaveTrail": false },
+        { "id": "pl_3", "name": "Platelet 3", "kind": "platelet", "x": 175, "y": 255, "width": 16, "height": 16, "color": "#e6dcff", "zIndex": 26, "gravity": 0, "vx": 0, "vy": 0, "leaveTrail": false },
+        { "id": "mac_1", "name": "Macrophage 1", "kind": "macrophage", "x": 62, "y": 330, "width": 30, "height": 30, "color": "#f2cf78", "accentColor": "#6e388c", "zIndex": 28, "gravity": 0, "vx": 0, "vy": 0, "leaveTrail": false },
+        { "id": "mac_2", "name": "Macrophage 2", "kind": "macrophage", "x": 268, "y": 325, "width": 30, "height": 30, "color": "#f2cf78", "accentColor": "#6e388c", "zIndex": 28, "gravity": 0, "vx": 0, "vy": 0, "leaveTrail": false },
+        { "id": "rem_venom", "name": "Target Venom", "kind": "venom_drop", "x": 173, "y": 298, "width": 14, "height": 18, "color": "#96e842", "zIndex": 25, "gravity": 0, "vx": 0, "vy": 0, "leaveTrail": false }
+      ],
+      "animationTracks": [
+        { "targetType": "object", "targetId": "pl_1", "startTime": 0.2, "endTime": 1.6, "fromX": 115, "fromY": 215, "toX": 162, "toY": 188, "easing": "easeInOut", "loop": false, "playbackSpeed": 1 },
+        { "targetType": "object", "targetId": "pl_2", "startTime": 0.2, "endTime": 1.6, "fromX": 235, "fromY": 210, "toX": 188, "toY": 192, "easing": "easeInOut", "loop": false, "playbackSpeed": 1 },
+        { "targetType": "object", "targetId": "pl_3", "startTime": 0.3, "endTime": 1.8, "fromX": 175, "fromY": 255, "toX": 174, "toY": 208, "easing": "easeInOut", "loop": false, "playbackSpeed": 1 },
+        { "targetType": "object", "targetId": "mac_1", "startTime": 0.4, "endTime": 2.9, "fromX": 62, "fromY": 330, "toX": 148, "toY": 292, "easing": "easeInOut", "loop": false, "playbackSpeed": 1 },
+        { "targetType": "object", "targetId": "mac_2", "startTime": 0.4, "endTime": 2.9, "fromX": 268, "fromY": 325, "toX": 188, "toY": 294, "easing": "easeInOut", "loop": false, "playbackSpeed": 1 }
+      ],
+      "cameraTracks": [
+        { "time": 0, "x": 180, "y": 295, "zoom": 1.12, "shakeIntensity": 0, "shakeDuration": 0 },
+        { "time": 3.0, "x": 180, "y": 275, "zoom": 1.22, "easing": "easeInOut", "shakeIntensity": 0, "shakeDuration": 0 }
+      ],
+      "lighting": {
+        "ambientColor": "#faf4ff",
+        "ambientIntensity": 0.92,
+        "lights": [
+          { "id": "s3_heal_glow", "kind": "glow", "color": "#ffe28a", "intensity": 0.5, "x": 180, "y": 295, "radius": 110, "flickerSpeed": 3, "flickerAmount": 0.08, "castContactShadow": false }
+        ]
+      },
+      "particles": [
+        { "id": "s3_sparks", "kind": "floating", "x": 180, "y": 270, "width": 160, "height": 140, "density": 32, "directionDeg": -90, "speed": 18, "lifetime": 2.0, "startTime": 0, "color": "#ffe896", "secondaryColor": "#d8c8ff", "zIndex": 42 }
+      ],
+      "hud": {
+        "timeBadge": ">> MINUTES",
+        "callouts": [
+          { "id": "c_plat", "label": "TIEU CAU DONG MAU", "targetX": 176, "targetY": 195, "labelX": 20, "labelY": 78, "startTime": 0.5, "endTime": 2.4, "color": "#e6dcff" },
+          { "id": "c_mac", "label": "DAI THUC BAO AN DOC", "targetX": 162, "targetY": 304, "labelX": 160, "labelY": 420, "startTime": 1.1, "endTime": 3.2, "color": "#ffe27a" }
+        ],
+        "subtitle": []
+      },
+      "audioCues": [
+        { "id": "s3_bubble", "kind": "sfx", "synthPreset": "sfx_pixel_bubble", "startTime": 0.5, "duration": 1.6, "volume": 0.65, "fadeIn": 0.05, "fadeOut": 0.1, "loop": false },
+        { "id": "s3_type", "kind": "sfx", "synthPreset": "sfx_pixel_type", "startTime": 1.1, "duration": 0.5, "volume": 0.6, "fadeIn": 0, "fadeOut": 0.05, "loop": false }
+      ],
+      "transitionIn": { "type": "fade", "duration": 0.35, "color": "#0d0d14" }
+    },
+    {
+      "id": "scene_04_healing",
+      "title": "Tái Tạo Mô Mới",
+      "startTime": 10.2,
+      "duration": 3.0,
+      "environment": {
+        "name": "skin_regeneration",
+        "timeOfDay": "macro",
+        "backgroundColor": "#0c1017",
+        "layers": [
+          { "id": "s4_cross", "kind": "cross_section", "parallax": 0.95, "zIndex": 2, "scrollSpeed": { "x": 0, "y": 0 }, "opacity": 1, "params": { "cavityDepth": 0 } }
+        ]
+      },
+      "characters": [],
+      "objects": [
+        { "id": "fib_1", "name": "Fibroblast 1", "kind": "fibroblast", "x": 96, "y": 212, "width": 28, "height": 14, "color": "#4ad4b4", "accentColor": "#f4f8c0", "zIndex": 26, "gravity": 0, "vx": 0, "vy": 0, "leaveTrail": false },
+        { "id": "fib_2", "name": "Fibroblast 2", "kind": "fibroblast", "x": 236, "y": 218, "width": 28, "height": 14, "color": "#4ad4b4", "accentColor": "#f4f8c0", "zIndex": 26, "gravity": 0, "vx": 0, "vy": 0, "leaveTrail": false },
+        { "id": "fib_3", "name": "Fibroblast 3", "kind": "fibroblast", "x": 166, "y": 248, "width": 28, "height": 14, "color": "#5ce6c6", "accentColor": "#ffffff", "zIndex": 26, "gravity": 0, "vx": 0, "vy": 0, "leaveTrail": false }
+      ],
+      "animationTracks": [
+        { "targetType": "object", "targetId": "fib_1", "startTime": 0.2, "endTime": 2.4, "fromX": 96, "fromY": 212, "toX": 144, "toY": 200, "easing": "easeInOut", "loop": false, "playbackSpeed": 1 },
+        { "targetType": "object", "targetId": "fib_2", "startTime": 0.2, "endTime": 2.4, "fromX": 236, "fromY": 218, "toX": 190, "toY": 202, "easing": "easeInOut", "loop": false, "playbackSpeed": 1 },
+        { "targetType": "object", "targetId": "fib_3", "startTime": 0.3, "endTime": 2.5, "fromX": 166, "fromY": 248, "toX": 166, "toY": 172, "easing": "easeInOut", "loop": false, "playbackSpeed": 1 }
+      ],
+      "cameraTracks": [
+        { "time": 0, "x": 180, "y": 280, "zoom": 1.15, "shakeIntensity": 0, "shakeDuration": 0 },
+        { "time": 2.6, "x": 180, "y": 310, "zoom": 1.0, "easing": "easeInOut", "shakeIntensity": 0, "shakeDuration": 0 }
+      ],
+      "lighting": {
+        "ambientColor": "#f6fffb",
+        "ambientIntensity": 0.94,
+        "lights": [
+          { "id": "s4_glow", "kind": "glow", "color": "#7effd4", "intensity": 0.55, "x": 180, "y": 200, "radius": 120, "flickerSpeed": 2.5, "flickerAmount": 0.08, "castContactShadow": false }
+        ]
+      },
+      "particles": [
+        { "id": "s4_heal", "kind": "floating", "x": 180, "y": 210, "width": 200, "height": 110, "density": 38, "directionDeg": -90, "speed": 22, "lifetime": 2.2, "startTime": 0, "color": "#88ffda", "secondaryColor": "#ffffff", "zIndex": 44 }
+      ],
+      "hud": {
+        "timeBadge": ">> DAYS",
+        "callouts": [
+          { "id": "c_fib", "label": "NGUYEN BAO SOI TAI TAO", "targetX": 178, "targetY": 204, "labelX": 22, "labelY": 76, "startTime": 0.4, "endTime": 2.8, "color": "#8effda" }
+        ],
+        "subtitle": []
+      },
+      "audioCues": [
+        { "id": "s4_heal_sfx", "kind": "sfx", "synthPreset": "sfx_pixel_heal", "startTime": 0.5, "duration": 1.4, "volume": 0.85, "fadeIn": 0.02, "fadeOut": 0.25, "loop": false },
+        { "id": "s4_type", "kind": "sfx", "synthPreset": "sfx_pixel_type", "startTime": 0.4, "duration": 0.55, "volume": 0.6, "fadeIn": 0, "fadeOut": 0.05, "loop": false }
+      ],
+      "transitionIn": { "type": "fade", "duration": 0.45, "color": "#0d0d14" }
+    }
+  ]
+}

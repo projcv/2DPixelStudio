@@ -1,0 +1,45 @@
+{
+  "fps": 30,
+  "totalDuration": 11,
+  "totalFrames": 330,
+  "markers": [
+    {
+      "time": 0,
+      "label": "Sân Đá Cổ Ngoài Trời",
+      "sceneId": "scene_01_courtyard"
+    },
+    {
+      "time": 4,
+      "label": "Cắt Lớp Tác Động Vi Mô",
+      "sceneId": "scene_02_macro"
+    },
+    {
+      "time": 7.5,
+      "label": "Phục Hồi Dưới Ánh Đèn Đêm",
+      "sceneId": "scene_03_night_city"
+    }
+  ],
+  "scenes": [
+    {
+      "sceneId": "scene_01_courtyard",
+      "startTime": 0,
+      "endTime": 4,
+      "startFrame": 0,
+      "endFrame": 120
+    },
+    {
+      "sceneId": "scene_02_macro",
+      "startTime": 4,
+      "endTime": 7.5,
+      "startFrame": 120,
+      "endFrame": 225
+    },
+    {
+      "sceneId": "scene_03_night_city",
+      "startTime": 7.5,
+      "endTime": 11,
+      "startFrame": 225,
+      "endFrame": 330
+    }
+  ]
+}
