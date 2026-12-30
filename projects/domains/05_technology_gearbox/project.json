@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "videoId": "demo_05_technology_gearbox",
+  "title": "Technology: Precision Mechanical Gearbox",
+  "seed": 505,
+  "profile": "production",
+  "styleProfile": "cinematic",
+  "characters": [],
+  "assets": { "schemaVersion": "1.0.0", "assets": [] },
+  "globalAudio": [
+    { "id": "bgm", "kind": "bgm", "synthPreset": "bgm_pixel_science", "startTime": 0, "volume": 0.3, "fadeIn": 0.25, "fadeOut": 0.45, "loop": true }
+  ],
+  "scenes": [
+    {
+      "id": "tech_01",
+      "title": "Interlocking Gear & Piston Drive",
+      "duration": 3.0,
+      "environment": {
+        "name": "mechanical_gearbox",
+        "timeOfDay": "macro",
+        "backgroundColor": "#12161e",
+        "layers": [
+          { "id": "dom_tech", "kind": "domain_scene", "parallax": 1.0, "zIndex": 2, "scrollSpeed": { "x": 0, "y": 0 }, "opacity": 1, "params": { "domain": "technology", "subject": "mechanical_gearbox" } }
+        ]
+      },
+      "characters": [],
+      "objects": [],
+      "animationTracks": [],
+      "cameraTracks": [{ "time": 0, "x": 180, "y": 320, "zoom": 1.0, "shakeIntensity": 0, "shakeDuration": 0 }],
+      "lighting": { "ambientColor": "#ffffff", "ambientIntensity": 1.0, "lights": [] },
+      "particles": [
+        { "id": "sparks", "kind": "sparks", "x": 195, "y": 265, "width": 24, "height": 24, "density": 18, "directionDeg": -75, "speed": 55, "lifetime": 0.9, "startTime": 0, "color": "#ffdf80", "zIndex": 42 }
+      ],
+      "hud": {
+        "timeBadge": "TECHNOLOGY",
+        "bigTitles": [
+          { "text": "GEARBOX DRIVE", "x": -1, "y": 36, "scale": 2, "color": "#ffdf88", "startTime": 0.1, "endTime": 2.9 }
+        ],
+        "reticles": [],
+        "callouts": [
+          { "id": "c_gauge", "label": "PRESSURE GAUGE", "targetX": 92, "targetY": 188, "labelX": 185, "labelY": 92, "startTime": 0.3, "endTime": 2.9, "color": "#a8eaff" },
+          { "id": "c_piston", "label": "CRANK PISTON", "targetX": 112, "targetY": 468, "labelX": 175, "labelY": 555, "startTime": 0.7, "endTime": 2.9, "color": "#ffdf88" }
+        ],
+        "subtitle": []
+      },
+      "audioCues": [
+        { "id": "a_tick", "kind": "sfx", "synthPreset": "sfx_pixel_ping", "startTime": 0.5, "duration": 0.25, "volume": 0.65, "fadeIn": 0, "fadeOut": 0.04, "loop": false }
+      ],
+      "transitionIn": { "type": "fade", "duration": 0.25, "color": "#12161e" }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "1.0.0",
+  "videoId": "demo_03_nature_forest",
+  "title": "Nature: Alpine Forest & Flowing River",
+  "seed": 303,
+  "profile": "explainer",
+  "styleProfile": "detailed_illustrated",
+  "characters": [],
+  "assets": { "schemaVersion": "1.0.0", "assets": [] },
+  "globalAudio": [
+    { "id": "bgm", "kind": "bgm", "synthPreset": "bgm_ambient", "startTime": 0, "volume": 0.3, "fadeIn": 0.3, "fadeOut": 0.5, "loop": true }
+  ],
+  "scenes": [
+    {
+      "id": "nature_01",
+      "title": "Alpine Forest River Valley",
+      "duration": 3.0,
+      "environment": {
+        "name": "alpine_forest",
+        "timeOfDay": "day",
+        "backgroundColor": "#4a9eda",
+        "layers": [
+          { "id": "dom_nat", "kind": "domain_scene", "parallax": 1.0, "zIndex": 2, "scrollSpeed": { "x": 0, "y": 0 }, "opacity": 1, "params": { "domain": "nature", "subject": "alpine_forest" } }
+        ]
+      },
+      "characters": [],
+      "objects": [],
+      "animationTracks": [],
+      "cameraTracks": [{ "time": 0, "x": 180, "y": 320, "zoom": 1.0, "shakeIntensity": 0, "shakeDuration": 0 }],
+      "lighting": { "ambientColor": "#ffffff", "ambientIntensity": 0.98, "lights": [] },
+      "particles": [
+        { "id": "pollen", "kind": "floating", "x": 180, "y": 320, "width": 320, "height": 260, "density": 24, "directionDeg": -15, "speed": 14, "lifetime": 2.5, "startTime": 0, "color": "#fff8c4", "zIndex": 40 }
+      ],
+      "hud": {
+        "timeBadge": "NATURE",
+        "bigTitles": [
+          { "text": "ALPINE VALLEY", "x": -1, "y": 38, "scale": 2, "color": "#ffffff", "startTime": 0.1, "endTime": 2.9 }
+        ],
+        "reticles": [],
+        "callouts": [],
+        "subtitle": []
+      },
+      "audioCues": [],
+      "transitionIn": { "type": "fade", "duration": 0.25, "color": "#101820" }
+    }
+  ]
+}

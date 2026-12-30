@@ -98,6 +98,7 @@ export const EnvironmentLayerSchema = z.object({
     'cross_section',
     'glass_pane',
     'explainer_module',
+    'domain_scene',
     'foreground',
     'image',
     'procedural'
@@ -417,6 +418,15 @@ export const PixelProjectSchema = z.object({
   description: z.string().optional(),
   seed: z.number().int().default(1337),
   profile: z.enum(['preview', 'production', 'explainer', 'master']).default('production'),
+  styleProfile: z.enum([
+    'detailed_illustrated',
+    'cinematic',
+    'retro_16bit',
+    'modern_hd',
+    'dark_atmospheric',
+    'scientific_educational',
+    'stylized_historical'
+  ]).default('detailed_illustrated'),
   characters: z.array(CharacterDefinitionSchema).default([]),
   assets: AssetManifestSchema.default({ schemaVersion: '1.0.0', assets: [] }),
   scenes: z.array(SceneDefinitionSchema).min(1),

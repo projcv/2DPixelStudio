@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "1.0.0",
+  "videoId": "demo_04_science_cell",
+  "title": "Science: Eukaryotic Cell & Organelles",
+  "seed": 404,
+  "profile": "production",
+  "styleProfile": "modern_hd",
+  "characters": [],
+  "assets": { "schemaVersion": "1.0.0", "assets": [] },
+  "globalAudio": [
+    { "id": "bgm", "kind": "bgm", "synthPreset": "bgm_pixel_science", "startTime": 0, "volume": 0.32, "fadeIn": 0.25, "fadeOut": 0.45, "loop": true }
+  ],
+  "scenes": [
+    {
+      "id": "science_01",
+      "title": "Eukaryotic Cell Architecture",
+      "duration": 3.0,
+      "environment": {
+        "name": "eukaryotic_cell",
+        "timeOfDay": "macro",
+        "backgroundColor": "#0a1624",
+        "layers": [
+          { "id": "dom_sci", "kind": "domain_scene", "parallax": 1.0, "zIndex": 2, "scrollSpeed": { "x": 0, "y": 0 }, "opacity": 1, "params": { "domain": "science", "subject": "eukaryotic_cell" } }
+        ]
+      },
+      "characters": [],
+      "objects": [],
+      "animationTracks": [],
+      "cameraTracks": [{ "time": 0, "x": 180, "y": 320, "zoom": 1.0, "shakeIntensity": 0, "shakeDuration": 0 }],
+      "lighting": { "ambientColor": "#ffffff", "ambientIntensity": 1.0, "lights": [] },
+      "particles": [],
+      "hud": {
+        "timeBadge": "SCIENCE",
+        "bigTitles": [
+          { "text": "CELL BIOLOGY", "x": -1, "y": 36, "scale": 2, "color": "#88f2ff", "startTime": 0.1, "endTime": 2.9 }
+        ],
+        "reticles": [],
+        "callouts": [
+          { "id": "c_nuc", "label": "NUCLEUS", "targetX": 180, "targetY": 304, "labelX": 22, "labelY": 96, "startTime": 0.3, "endTime": 2.9, "color": "#d8a8ff" },
+          { "id": "c_mito", "label": "MITOCHONDRIA", "targetX": 248, "targetY": 382, "labelX": 190, "labelY": 545, "startTime": 0.7, "endTime": 2.9, "color": "#ffc478" }
+        ],
+        "subtitle": []
+      },
+      "audioCues": [
+        { "id": "a_bub", "kind": "sfx", "synthPreset": "sfx_pixel_bubble", "startTime": 0.4, "duration": 1.2, "volume": 0.55, "fadeIn": 0.05, "fadeOut": 0.1, "loop": false }
+      ],
+      "transitionIn": { "type": "fade", "duration": 0.25, "color": "#0a1624" }
+    }
+  ]
+}

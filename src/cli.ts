@@ -4,6 +4,8 @@ import { getRenderProfile, loadEngineConfig } from './scene/config.js';
 import { buildRenderChunks, buildTimeline } from './scene/timeline.js';
 import { compileMarkdownScript } from './compiler/scriptCompiler.js';
 import { validateProjectData } from './validation/validator.js';
+import { analyzeProjectComposition } from './composition/compositionAnalyzer.js';
+import { buildContactSheet } from './qc/qualityGate.js';
 import { AssetPipeline } from './assets/pipeline.js';
 import { synthesizeProjectAudio } from './audio/audioEngine.js';
 import { renderFrameRange } from './renderer/frameRenderer.js';
@@ -90,13 +92,28 @@ async function main(): Promise<void> {
     case 'validate': {
       const projectPath = strFlag(flags, 'project');
       const raw = JSON.parse(fs.readFileSync(projectPath, 'utf-8'));
-      const { report } = validateProjectData(raw);
+      const { report, project } = validateProjectData(raw);
+      const profile = getRenderProfile(project?.profile ?? 'production');
+      const composition = project
+        ? analyzeProjectComposition(project, profile.logicalWidth, profile.logicalHeight)
+        : undefined;
+      const outPayload = { ...report, composition };
       if (typeof flags.out === 'string') {
         fs.mkdirSync(path.dirname(flags.out), { recursive: true });
-        fs.writeFileSync(flags.out, JSON.stringify(report, null, 2));
+        fs.writeFileSync(flags.out, JSON.stringify(outPayload, null, 2));
       }
-      console.log(JSON.stringify(report, null, 2));
+      console.log(JSON.stringify(outPayload, null, 2));
       if (!report.ok) process.exit(1);
+      break;
+    }
+
+    case 'qc-sheet': {
+      const imagesArg = strFlag(flags, 'images');
+      const outPng = strFlag(flags, 'out');
+      const cols = typeof flags.cols === 'string' ? Number(flags.cols) : undefined;
+      const paths = imagesArg.split(',').map((s) => s.trim()).filter(Boolean);
+      const sheetRes = buildContactSheet(paths, outPng, { cols });
+      console.log(JSON.stringify({ ok: true, outPng, ...sheetRes }, null, 2));
       break;
     }
 

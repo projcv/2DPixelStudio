@@ -15,6 +15,16 @@ Transform a written script (Vietnamese or English) or concept prompt into a cohe
 4. **Pixel Chiptune & Retro SFX**: Pair every visual beat with crisp 8-bit/16-bit pixel audio (`bgm_pixel_science`, `sfx_pixel_buzz`, `sfx_pixel_sting`, `sfx_pixel_bubble`, `sfx_pixel_type`, `sfx_pixel_heal`, `sfx_rewind`).
 5. **Logical HD Pixel Grid**: Compose all scenes on the `360×640` logical pixel grid (scaled 3× nearest-neighbor to `1080×1920`, or 6× to `2160×3840`).
 
+## Atomic Decomposition Rule (100% Pure-Code Illustration Standard)
+When designing any new pure-code pixel object or environment in `src/parts/` or `src/domains/`, **NEVER represent a complex object with 2–3 raw geometric primitives** (e.g., never draw a pine tree as 3 stacked triangles, never draw a mountain with cobblestone texture, never draw a river with flat horizontal dashes):
+1. **Decompose into atomic structural sub-parts**:
+   - Pine/spruce tree = root flare + bark-grooved trunk + 6–8 asymmetric drooping boughs + hanging feathery needle fronds + protruding needle silhouette + leader spire (`src/parts/botanicalParts.ts`).
+   - Broadleaf oak = root flare + curved bark trunk + visible interior forked limbs + layered scalloped leaf-bough sub-canopies + dappled pixel leaves.
+   - Mountain = jagged ridge spine + sunlit left-facing rock/snow facets + shadowed right-facing facets + atmospheric base haze.
+   - Rock = faceted angular planes + fissure crack + moss cap + base grass tufts.
+   - Character face = sculpted jaw/cheeks + sclera/iris/pupil/catchlight eyes + expression-angled brows + nose shadow + sculpted lips (`src/graphics/pixelCraft.ts`).
+2. **Assemble parts back-to-front** with grounded contact shadows, consistent directional lighting, and 1px dark contour outlines.
+
 ## Director's Output Checklist
 When producing a scene plan for the Pixel Animation Engineer, specify for every scene:
 - `id`, `title`, and estimated `duration` (derived from dialogue + action timing).

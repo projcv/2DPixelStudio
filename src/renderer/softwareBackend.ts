@@ -55,7 +55,7 @@ export class SoftwareRenderBackend implements RenderBackend {
     const sortedEnv = [...scene.environment.layers].sort((a, b) => a.zIndex - b.zIndex);
     for (const layer of sortedEnv) {
       if (layer.zIndex < 20) {
-        renderEnvironmentLayer(buf, layer, scene.environment.timeOfDay, localTime, project.seed, cam, assets);
+        renderEnvironmentLayer(buf, layer, scene.environment.timeOfDay, localTime, project.seed, cam, assets, project.styleProfile);
       }
     }
 
@@ -147,7 +147,7 @@ export class SoftwareRenderBackend implements RenderBackend {
     // 8. Foreground environment layers (zIndex >= 20)
     for (const layer of sortedEnv) {
       if (layer.zIndex >= 20) {
-        renderEnvironmentLayer(buf, layer, scene.environment.timeOfDay, localTime, project.seed, cam, assets);
+        renderEnvironmentLayer(buf, layer, scene.environment.timeOfDay, localTime, project.seed, cam, assets, project.styleProfile);
       }
     }
 

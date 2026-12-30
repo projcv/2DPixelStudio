@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "1.0.0",
+  "videoId": "demo_01_human_anatomy",
+  "title": "Human Anatomy: Foot & Tibial Nervous System",
+  "seed": 101,
+  "profile": "production",
+  "styleProfile": "scientific_educational",
+  "characters": [],
+  "assets": { "schemaVersion": "1.0.0", "assets": [] },
+  "globalAudio": [
+    { "id": "bgm", "kind": "bgm", "synthPreset": "bgm_pixel_science", "startTime": 0, "volume": 0.3, "fadeIn": 0.2, "fadeOut": 0.4, "loop": true }
+  ],
+  "scenes": [
+    {
+      "id": "anatomy_01",
+      "title": "Human Foot & Nervous Pathway",
+      "duration": 3.0,
+      "environment": {
+        "name": "anatomy_foot",
+        "timeOfDay": "macro",
+        "backgroundColor": "#10141b",
+        "layers": [
+          { "id": "dom_anat", "kind": "domain_scene", "parallax": 1.0, "zIndex": 2, "scrollSpeed": { "x": 0, "y": 0 }, "opacity": 1, "params": { "domain": "anatomy", "subject": "foot_nervous_system" } }
+        ]
+      },
+      "characters": [],
+      "objects": [],
+      "animationTracks": [],
+      "cameraTracks": [{ "time": 0, "x": 180, "y": 320, "zoom": 1.0, "shakeIntensity": 0, "shakeDuration": 0 }],
+      "lighting": { "ambientColor": "#ffffff", "ambientIntensity": 1.0, "lights": [] },
+      "particles": [],
+      "hud": {
+        "timeBadge": "ANATOMY",
+        "bigTitles": [
+          { "text": "NERVE PATH", "x": 18, "y": 42, "scale": 2, "color": "#ffe066", "startTime": 0.1, "endTime": 2.9 }
+        ],
+        "reticles": [],
+        "callouts": [
+          { "id": "c_bone", "label": "TIBIA BONE", "targetX": 282, "targetY": 215, "labelX": 24, "labelY": 118, "startTime": 0.3, "endTime": 2.9, "color": "#fff4d6" },
+          { "id": "c_nerve", "label": "TIBIAL NERVE", "targetX": 225, "targetY": 318, "labelX": 24, "labelY": 205, "startTime": 0.6, "endTime": 2.9, "color": "#ffe066" }
+        ],
+        "subtitle": []
+      },
+      "audioCues": [
+        { "id": "a1", "kind": "sfx", "synthPreset": "sfx_pixel_ping", "startTime": 0.4, "duration": 0.35, "volume": 0.7, "fadeIn": 0, "fadeOut": 0.05, "loop": false }
+      ],
+      "transitionIn": { "type": "fade", "duration": 0.25, "color": "#10141b" }
+    }
+  ]
+}

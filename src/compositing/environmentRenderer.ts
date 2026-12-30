@@ -5,6 +5,8 @@ import { DeterministicRNG } from '../scene/rng.js';
 import { PixelBuffer, parseHexColor, shadeColor, lerpColor } from '../assets/pixelBuffer.js';
 import { drawPixelTunnel, fbm2D, hash2D, valueNoise2D, voronoi2D } from '../assets/pixelArtPrimitives.js';
 import { renderPainExplainerModule } from './painExplainerRenderer.js';
+import { renderDomainScene } from '../domains/index.js';
+import { getStyleProfile } from '../styles/styleProfiles.js';
 
 export function renderEnvironmentLayer(
   buf: PixelBuffer,
@@ -13,7 +15,8 @@ export function renderEnvironmentLayer(
   localTime: number,
   seed: number,
   cam: CameraState,
-  assets: Map<string, ProcessedAsset>
+  assets: Map<string, ProcessedAsset>,
+  styleProfileId?: string
 ): void {
   const w = buf.width;
   const h = buf.height;
@@ -623,6 +626,23 @@ export function renderEnvironmentLayer(
     case 'explainer_module': {
       const modName = String(layer.params.module ?? 'foot_lego');
       renderPainExplainerModule(buf, modName, localTime, seed, layer.params);
+      break;
+    }
+
+    case 'domain_scene': {
+      const domain = String(layer.params.domain ?? 'nature');
+      const subject = String(layer.params.subject ?? 'default');
+      const style = getStyleProfile(typeof layer.params.styleProfile === 'string' ? layer.params.styleProfile : styleProfileId);
+      renderDomainScene({
+        buf,
+        domain,
+        subject,
+        localTime,
+        seed,
+        style,
+        cam,
+        params: layer.params
+      });
       break;
     }
 

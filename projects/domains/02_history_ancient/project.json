@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0.0",
+  "videoId": "demo_02_history_ancient",
+  "title": "History: Ancient Courtyard & Scholar",
+  "seed": 202,
+  "profile": "production",
+  "styleProfile": "stylized_historical",
+  "characters": [],
+  "assets": { "schemaVersion": "1.0.0", "assets": [] },
+  "globalAudio": [
+    { "id": "bgm", "kind": "bgm", "synthPreset": "bgm_ambient", "startTime": 0, "volume": 0.32, "fadeIn": 0.3, "fadeOut": 0.5, "loop": true }
+  ],
+  "scenes": [
+    {
+      "id": "history_01",
+      "title": "Twilight Courtyard Scholar",
+      "duration": 3.0,
+      "environment": {
+        "name": "ancient_courtyard",
+        "timeOfDay": "sunset",
+        "backgroundColor": "#2a2244",
+        "layers": [
+          { "id": "dom_hist", "kind": "domain_scene", "parallax": 1.0, "zIndex": 2, "scrollSpeed": { "x": 0, "y": 0 }, "opacity": 1, "params": { "domain": "history", "subject": "ancient_courtyard" } }
+        ]
+      },
+      "characters": [],
+      "objects": [],
+      "animationTracks": [],
+      "cameraTracks": [{ "time": 0, "x": 180, "y": 320, "zoom": 1.0, "shakeIntensity": 0, "shakeDuration": 0 }],
+      "lighting": { "ambientColor": "#fff3e0", "ambientIntensity": 0.96, "lights": [] },
+      "particles": [
+        { "id": "embers", "kind": "floating", "x": 258, "y": 270, "width": 120, "height": 140, "density": 22, "directionDeg": -90, "speed": 14, "lifetime": 2.4, "startTime": 0, "color": "#ffcf70", "zIndex": 40 }
+      ],
+      "hud": {
+        "timeBadge": "HISTORY",
+        "bigTitles": [
+          { "text": "ANCIENT ERA", "x": -1, "y": 38, "scale": 2, "color": "#ffd98c", "startTime": 0.1, "endTime": 2.9 }
+        ],
+        "reticles": [],
+        "callouts": [
+          { "id": "c_lan", "label": "PAPER LANTERN", "targetX": 258, "targetY": 268, "labelX": 22, "labelY": 96, "startTime": 0.4, "endTime": 2.9, "color": "#ffe08a" }
+        ],
+        "subtitle": []
+      },
+      "audioCues": [],
+      "transitionIn": { "type": "fade", "duration": 0.25, "color": "#12101a" }
+    }
+  ]
+}
